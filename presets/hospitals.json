@@ -1,0 +1,61 @@
+{
+ "name": "hospitals",
+ "title": "Hospitals and health systems",
+ "description": "Hospitals in the CMS Provider of Services file in the US, and hospital locations with employees in Canada.",
+ "view": {"lat": 43.5, "lon": -96, "zoom": 4},
+ "sources": [
+  {
+   "id": "cms-pos",
+   "country": "US",
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "dataset": "Provider of Services File, Quality Improvement and Evaluation System (hospital and non-hospital facilities), Q3 2026",
+   "page": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-quality-improvement-and-evaluation-system",
+   "download": "https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv",
+   "file": "Hospital_and_other.DATA.Q3_2026.csv",
+   "extract": "../data/hospitals/Hospital_and_other.DATA.Q3_2026_extract_2026-11-11.csv",
+   "extract_note": "Colorado rows with provider category 01 (hospital), every status, 11 of the 473 columns, read from the data.cms.gov API for the same quarter.",
+   "read": "2026-11-11",
+   "as_of": "Q3 2026 (July to September 2026)",
+   "licence": "Public domain, as a work of the US Government (data.cms.gov API FAQ v1.7)",
+   "licence_url": "https://data.cms.gov/sites/default/files/2026-09/e5bb2f9f-313c-4943-8705-69bc21b8ec42/api-faq-1-7.txt",
+   "notice": "Source: Centers for Medicare & Medicaid Services, Provider of Services File, Q3 2026.",
+   "counted": "Hospitals (provider category 01, every subtype) that the file lists as active providers (termination code 00)",
+   "rank_group": "United States: active hospitals (CMS Provider of Services, Q3 2026)",
+   "unit": ["hospital", "hospitals"],
+   "delimiter": ",",
+   "filters": [
+    {"column": "PRVDR_CTGRY_CD", "in": ["01"]},
+    {"column": "PGM_TRMNTN_CD", "in": ["00"]}
+   ],
+   "point": {"county": ["FIPS_STATE_CD", "FIPS_CNTY_CD"], "layer": "us-counties"},
+   "area": {"kind": "us_metro", "code": "CBSA_CD", "layer": "us-metros", "outside": "999"}
+  },
+  {
+   "id": "statcan-cma",
+   "country": "CA",
+   "publisher": "Statistics Canada",
+   "dataset": "Canadian Business Counts, with employees, census metropolitan areas and census subdivisions, June 2026 (table 33-10-1176-01)",
+   "page": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310117601",
+   "download": "https://www150.statcan.gc.ca/n1/tbl/csv/33101176-eng.zip",
+   "file": "33101176.csv",
+   "extract": "../data/hospitals/33101176_extract_2026-11-11.csv",
+   "extract_note": "Census metropolitan area rows, 'Total, with employees', NAICS 622.",
+   "read": "2026-11-11",
+   "as_of": "June 2026 (reference period 2026-01)",
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+   "notice": "Adapted from Statistics Canada, Canadian Business Counts, with employees, census metropolitan areas and census subdivisions, June 2026 (table 33-10-1176-01), reference period 2026-01. This does not constitute an endorsement by Statistics Canada of this product.",
+   "counted": "Business locations with employees in NAICS 622 (hospitals)",
+   "rank_group": "Canada: hospital locations with employees (Statistics Canada, June 2026)",
+   "unit": ["location", "locations"],
+   "delimiter": ",",
+   "filters": [
+    {"column": "DGUID", "regex": "2021S0503[0-9]{3}$"},
+    {"column": "Employment size", "in": ["Total, with employees"]},
+    {"column": "North American Industry Classification System (NAICS)", "regex": ".*\\[622\\]$"}
+   ],
+   "count": "VALUE",
+   "area": {"kind": "ca_cma", "code": "DGUID", "name": "GEO", "layer": "ca-names"}
+  }
+ ]
+}

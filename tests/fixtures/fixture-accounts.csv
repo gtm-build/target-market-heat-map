@@ -1,0 +1,4 @@
+id,company,segment,city,region,lat,lon,note
+fx-1,Fixture Account One,customer,Echo,XX,44.05,-104.05,invented test row
+fx-2,Fixture Account Two,prospect,Echo,XX,43.95,-103.95,invented test row
+fx-3,Fixture Account Three,prospect,Nowhere,XX,,,invented test row

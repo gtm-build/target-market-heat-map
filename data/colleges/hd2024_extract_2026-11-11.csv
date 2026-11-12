@@ -1,0 +1,164 @@
+UNITID,INSTNM,CITY,STABBR,SECTOR,DEGGRANT,CYACTIVE,CBSA,CBSATYPE,COUNTYCD,LONGITUD,LATITUDE
+197814,College of the Albemarle,Elizabeth City,NC,4,1,1,21020,2,37139,-76.219765,36.324885
+197850,South Piedmont Community College,Polkton,NC,4,1,1,16740,1,37007,-80.211087,35.000312
+197869,Appalachian State University,Boone,NC,1,1,1,14380,2,37189,-81.680583,36.215536
+197887,Asheville-Buncombe Technical Community College,Asheville,NC,4,1,1,11700,1,37021,-82.554826,35.570439
+197911,Barton College,Wilson,NC,2,1,1,48980,2,37195,-77.913867,35.734376
+197966,Beaufort County Community College,Washington,NC,4,1,1,47820,2,37013,-76.965350,35.533587
+197984,Belmont Abbey College,Belmont,NC,2,1,1,16740,1,37071,-81.041315,35.260651
+197993,Bennett College,Greensboro,NC,2,1,1,24660,1,37081,-79.779980,36.067531
+198011,Bladen Community College,Dublin,NC,4,1,1,-2,-2,37017,-78.731119,34.644691
+198039,Blue Ridge Community College,Flat Rock,NC,4,1,1,11700,1,37089,-82.425544,35.308040
+198066,Brevard College,Brevard,NC,2,1,1,14820,2,37175,-82.729494,35.236763
+198084,Brunswick Community College,Bolivia,NC,4,1,1,48900,1,37019,-78.229790,34.038973
+198109,Cabarrus College of Health Sciences,Concord,NC,2,1,1,16740,1,37025,-80.600824,35.440038
+198118,Caldwell Community College and Technical Institute,Hudson,NC,4,1,1,25860,1,37027,-81.484148,35.854604
+198136,Campbell University,Buies Creek,NC,2,1,1,11360,2,37085,-78.738238,35.409149
+198154,Cape Fear Community College,Wilmington,NC,4,1,1,48900,1,37129,-77.948306,34.240624
+198206,Carteret Community College,Morehead City,NC,4,1,1,33980,2,37031,-76.755538,34.723681
+198215,Catawba College,Salisbury,NC,2,1,1,16740,1,37159,-80.482751,35.691443
+198233,Catawba Valley Community College,Hickory,NC,4,1,1,25860,1,37035,-81.287920,35.699732
+198251,Central Carolina Community College,Sanford,NC,4,1,1,41820,2,37105,-79.143553,35.471864
+198260,Central Piedmont Community College,Charlotte,NC,4,1,1,16740,1,37119,-80.829796,35.217774
+198303,Chowan University,Murfreesboro,NC,2,1,1,-2,-2,37091,-77.099141,36.436258
+198321,Cleveland Community College,Shelby,NC,4,1,1,43140,2,37045,-81.492856,35.279833
+198330,Coastal Carolina Community College,Jacksonville,NC,4,1,1,27340,1,37133,-77.384785,34.771687
+198367,Craven Community College,New Bern,NC,4,1,1,35100,2,37049,-77.102232,35.111516
+198376,Davidson-Davie Community College,Thomasville,NC,4,1,1,49180,1,37057,-80.181868,35.865471
+198385,Davidson College,Davidson,NC,2,1,1,16740,1,37119,-80.843979,35.499767
+198419,Duke University,Durham,NC,2,1,1,20500,1,37063,-78.937624,36.001135
+198455,Durham Technical Community College,Durham,NC,4,1,1,20500,1,37063,-78.881700,35.974768
+198464,East Carolina University,Greenville,NC,1,1,1,24780,1,37147,-77.368291,35.607186
+198491,Edgecombe Community College,Tarboro,NC,4,1,1,40580,1,37065,-77.571786,35.879867
+198507,Elizabeth City State University,Elizabeth City,NC,1,1,1,21020,2,37139,-76.214041,36.277978
+198516,Elon University,Elon,NC,2,1,1,15500,1,37001,-79.503440,36.104148
+198534,Fayetteville Technical Community College,Fayetteville,NC,4,1,1,22180,1,37051,-78.926580,35.068851
+198543,Fayetteville State University,Fayetteville,NC,1,1,1,22180,1,37051,-78.891696,35.073641
+198552,Forsyth Technical Community College,Winston-Salem,NC,4,1,1,49180,1,37067,-80.272215,36.068540
+198561,Gardner-Webb University,Boiling Springs,NC,2,1,1,43140,2,37045,-81.668141,35.247320
+198570,Gaston College,Dallas,NC,4,1,1,16740,1,37071,-81.188520,35.312048
+198598,Greensboro College,Greensboro,NC,2,1,1,24660,1,37081,-79.800232,36.071082
+198613,Guilford College,Greensboro,NC,2,1,1,24660,1,37081,-79.887737,36.094233
+198622,Guilford Technical Community College,Jamestown,NC,4,1,1,24660,1,37081,-79.920620,35.998460
+198640,Halifax Community College,Weldon,NC,4,1,1,40260,2,37083,-77.617681,36.427712
+198668,Haywood Community College,Clyde,NC,4,1,1,48200,2,37087,-82.927918,35.525905
+198677,Heritage Bible College,Dunn,NC,2,1,1,11360,2,37085,-78.664393,35.307368
+198695,High Point University,High Point,NC,2,1,1,24660,1,37081,-79.994675,35.972035
+198710,Isothermal Community College,Spindale,NC,4,1,1,22580,2,37161,-81.911857,35.336728
+198729,James Sprunt Community College,Kenansville,NC,4,1,1,-2,-2,37061,-77.977639,34.946802
+198756,Johnson C Smith University,Charlotte,NC,2,1,1,16740,1,37119,-80.857251,35.243033
+198774,Johnston Community College,Smithfield,NC,4,1,1,39580,1,37101,-78.332293,35.501418
+198808,Lees-McRae College,Banner Elk,NC,2,1,1,-2,-2,37011,-81.873371,36.162477
+198817,Lenoir Community College,Kinston,NC,4,1,1,28820,2,37107,-77.571532,35.234405
+198835,Lenoir-Rhyne University,Hickory,NC,2,1,1,25860,1,37035,-81.327598,35.739968
+198844,Leons Beauty School Inc,Greensboro,NC,9,2,1,24660,1,37081,-79.822800,36.057646
+198862,Livingstone College,Salisbury,NC,2,1,1,16740,1,37159,-80.483956,35.670877
+198871,Louisburg College,Louisburg,NC,5,1,1,39580,1,37069,-78.298980,36.105035
+198899,Mars Hill University,Mars Hill,NC,2,1,1,11700,1,37115,-82.551827,35.827520
+198905,Martin Community College,Williamston,NC,4,1,1,-2,-2,37117,-77.094913,35.836304
+198914,Mayland Community College,Spruce Pine,NC,4,1,1,-2,-2,37011,-82.016988,35.934475
+198923,McDowell Technical Community College,Marion,NC,4,1,1,32000,2,37111,-81.962080,35.656254
+198950,Meredith College,Raleigh,NC,2,1,1,39580,1,37183,-78.689995,35.799351
+198969,Methodist University,Fayetteville,NC,2,1,1,22180,1,37051,-78.874426,35.135058
+198978,Miller-Motte College-Wilmington,Wilmington,NC,3,1,1,48900,1,37129,-77.882359,34.242761
+198987,Mitchell Community College,Statesville,NC,4,1,1,16740,1,37097,-80.894083,35.782814
+199005,Mitchells Academy,Raleigh,NC,9,2,3,39580,1,37183,-78.742438,35.764652
+199023,Montgomery Community College,Troy,NC,4,1,1,-2,-2,37123,-79.870005,35.367107
+199032,Montreat College,Montreat,NC,2,1,1,11700,1,37021,-82.297600,35.646577
+199069,University of Mount Olive,Mount Olive,NC,2,1,1,24140,1,37191,-78.069388,35.208166
+199078,College of Wilmington,Wilmington,NC,9,2,1,48900,1,37129,-77.906111,34.213960
+199087,Nash Community College,Rocky Mount,NC,4,1,1,40580,1,37127,-77.898348,35.976823
+199102,North Carolina A & T State University,Greensboro,NC,1,1,1,24660,1,37081,-79.773375,36.072820
+199111,University of North Carolina Asheville,Asheville,NC,1,1,1,11700,1,37021,-82.565392,35.617068
+199120,University of North Carolina at Chapel Hill,Chapel Hill,NC,1,1,1,20500,1,37135,-79.050969,35.911769
+199139,University of North Carolina at Charlotte,Charlotte,NC,1,1,1,16740,1,37119,-80.730919,35.306022
+199148,University of North Carolina at Greensboro,Greensboro,NC,1,1,1,24660,1,37081,-79.809414,36.068236
+199157,North Carolina Central University,Durham,NC,1,1,1,20500,1,37063,-78.898602,35.974237
+199175,University of North Carolina System,Raleigh,NC,0,1,1,39580,1,37183,-78.645908,35.777491
+199184,University of North Carolina School of the Arts,Winston Salem,NC,1,1,1,49180,1,37067,-80.235672,36.076183
+199193,North Carolina State University at Raleigh,Raleigh,NC,1,1,1,39580,1,37183,-78.674517,35.785111
+199209,North Carolina Wesleyan University,Rocky Mount,NC,2,1,1,40580,1,37127,-77.773982,36.019665
+199218,University of North Carolina Wilmington,Wilmington,NC,1,1,1,48900,1,37129,-77.875527,34.225223
+199263,Pamlico Community College,Grantsboro,NC,4,1,1,35100,2,37137,-76.833720,35.068398
+199272,William Peace University,Raleigh,NC,2,1,1,39580,1,37183,-78.637697,35.789139
+199281,University of North Carolina at Pembroke,Pembroke,NC,1,1,1,31300,2,37155,-79.200347,34.688313
+199306,Pfeiffer University,Misenheimer,NC,2,1,1,10620,2,37167,-80.283168,35.484696
+199324,Piedmont Community College,Roxboro,NC,4,1,1,20500,1,37145,-78.980607,36.431674
+199333,Pitt Community College,Winterville,NC,4,1,1,24780,1,37147,-77.407203,35.550591
+199412,Queens University of Charlotte,Charlotte,NC,2,1,1,16740,1,37119,-80.833509,35.189051
+199421,Randolph Community College,Asheboro,NC,4,1,1,24660,1,37151,-79.828538,35.672814
+199449,Richmond Community College,Hamlet,NC,4,1,1,40460,2,37153,-79.709640,34.905252
+199458,Mid-Atlantic Christian University,Elizabeth City,NC,2,1,1,21020,2,37139,-76.216483,36.303812
+199467,Roanoke-Chowan Community College,Ahoskie,NC,4,1,1,-2,-2,37091,-77.023662,36.324827
+199476,Robeson Community College,Lumberton,NC,4,1,1,31300,2,37155,-79.006640,34.675194
+199485,Rockingham Community College,Wentworth,NC,4,1,1,24660,1,37157,-79.758353,36.388682
+199494,Rowan-Cabarrus Community College,Salisbury,NC,4,1,1,16740,1,37159,-80.481810,35.639388
+199582,Saint Augustine's University,Raleigh,NC,2,1,1,39580,1,37183,-78.621301,35.785468
+199607,Salem College,Winston-Salem,NC,2,1,1,49180,1,37067,-80.241297,36.086271
+199625,Sampson Community College,Clinton,NC,4,1,1,-2,-2,37163,-78.360060,34.990460
+199634,Sandhills Community College,Pinehurst,NC,4,1,1,38240,1,37125,-79.406350,35.220086
+199643,Shaw University,Raleigh,NC,2,1,1,39580,1,37183,-78.637693,35.771181
+199689,Paul Mitchell the School-Fayetteville,Fayetteville,NC,9,2,1,22180,1,37051,-78.957673,35.070011
+199698,St. Andrews University,Laurinburg,NC,2,1,1,29900,2,37165,-79.478567,34.745630
+199722,Southeastern Community College,Whiteville,NC,4,1,1,-2,-2,37047,-78.783365,34.331749
+199731,Southwestern Community College,Sylva,NC,4,1,1,-2,-2,37099,-83.207129,35.348575
+199740,Stanly Community College,Albemarle,NC,4,1,1,10620,2,37167,-80.236303,35.339895
+199759,Southeastern Baptist Theological Seminary,Wake Forest,NC,2,1,1,39580,1,37183,-78.513755,35.981858
+199768,Surry Community College,Dobson,NC,4,1,1,34340,2,37171,-80.716834,36.384334
+199786,Alamance Community College,Graham,NC,4,1,1,15500,1,37001,-79.357657,36.066683
+199795,Tri-County Community College,Murphy,NC,4,1,1,-2,-2,37039,-83.966476,35.067021
+199838,Vance-Granville Community College,Henderson,NC,4,1,1,25780,2,37181,-78.487651,36.323887
+199847,Wake Forest University,Winston-Salem,NC,2,1,1,49180,1,37067,-80.277446,36.133609
+199856,Wake Technical Community College,Raleigh,NC,4,1,1,39580,1,37183,-78.706126,35.650151
+199865,Warren Wilson College,Swannanoa,NC,2,1,1,11700,1,37021,-82.442619,35.610328
+199883,Watts College of Nursing,Durham,NC,2,1,1,20500,1,37063,-78.941300,36.027649
+199892,Wayne Community College,Goldsboro,NC,4,1,1,24140,1,37191,-77.945873,35.403079
+199908,Western Piedmont Community College,Morganton,NC,4,1,1,25860,1,37023,-81.687345,35.722876
+199926,Wilkes Community College,Wilkesboro,NC,4,1,1,35900,2,37193,-81.182994,36.136617
+199953,Wilson Community College,Wilson,NC,4,1,1,48980,2,37195,-77.895663,35.730114
+199962,Wingate University,Wingate,NC,2,1,1,16740,1,37179,-80.443050,34.986064
+199971,Carolina Christian College,Winston Salem,NC,2,1,1,49180,1,37067,-80.256252,36.146168
+199980,Winston Salem Barber School,Winston-Salem,NC,9,2,1,49180,1,37067,-80.260541,36.067155
+199999,Winston-Salem State University,Winston-Salem,NC,1,1,1,49180,1,37067,-80.225033,36.089554
+200004,Western Carolina University,Cullowhee,NC,1,1,1,-2,-2,37099,-83.186258,35.308979
+233602,Southeastern Free Will Baptist Bible College,Wendell,NC,2,1,1,39580,1,37183,-78.416400,35.800230
+408163,Pinnacle Institute of Cosmetology,Mooresville,NC,9,2,1,16740,1,37097,-80.816426,35.596894
+433174,Carolinas College of Health Sciences,Charlotte,NC,1,1,1,16740,1,37119,-80.927508,35.181863
+436632,Gwinnett College,Raleigh,NC,9,2,1,39580,1,37183,-78.586818,35.854605
+442611,NASCAR Technical Institute,Mooresville,NC,6,1,1,16740,1,37097,-80.855128,35.605305
+443076,Hood Theological Seminary,Salisbury,NC,2,1,1,16740,1,37159,-80.480643,35.644603
+444486,Paul Mitchell the School-Charlotte,Charlotte,NC,9,2,1,16740,1,37119,-80.827602,35.214191
+444778,Charlotte Christian College and Theological Seminary,Charlotte,NC,2,1,1,16740,1,37119,-80.737194,35.159664
+445708,Johnson & Wales University-Charlotte,Charlotte,NC,2,1,1,16740,1,37119,-80.851208,35.233502
+450614,Empire Beauty School-Concord,Concord,NC,9,2,1,16740,1,37025,-80.712059,35.364022
+451352,Southeastern College-Charlotte,Charlotte,NC,6,1,1,16740,1,37119,-80.894622,35.152455
+453163,Strayer University-North Carolina,Greensboro,NC,3,1,1,24660,1,37081,-79.882713,36.051694
+455141,Aveda Institute-Chapel Hill,Chapel Hill,NC,9,2,1,20500,1,37135,-79.026769,35.927944
+455178,Daoist Traditions College of Chinese Medical Arts,Asheville,NC,3,1,1,11700,1,37021,-82.568537,35.606831
+455910,Center for Massage,Asheville,NC,9,2,1,11700,1,37021,-82.551140,35.593919
+456205,Miller-Motte College-Raleigh,Raleigh,NC,6,1,1,39580,1,37183,-78.585676,35.834569
+456968,Health And Style Institute,Greensboro,NC,6,2,1,24660,1,37081,-79.840799,36.037762
+458405,Miller-Motte College-Fayetteville,Fayetteville,NC,6,1,1,22180,1,37051,-78.881670,35.110960
+459019,Empire Beauty School-Charlotte,Charlotte,NC,9,2,1,16740,1,37119,-80.783700,35.258550
+459046,Empire Beauty School-Winston-Salem,Winston-Salem,NC,9,2,1,49180,1,37067,-80.282751,36.152612
+459064,Empire Beauty School-Pineville,Charlotte,NC,9,2,1,16740,1,37119,-80.865367,35.089864
+460765,Carolina College of Hair Design Inc,Asheville,NC,9,2,1,11700,1,37021,-82.601533,35.584088
+460817,Miller-Motte College-Jacksonville,Jacksonville,NC,6,1,1,27340,1,37133,-77.432163,34.797826
+461032,Carolina College of Biblical Studies,Fayetteville,NC,2,1,1,22180,1,37051,-78.939514,35.051410
+461139,Jung Tao School of Classical Chinese Medicine,Sugar Grove,NC,2,1,1,14380,2,37189,-81.785303,36.263233
+461485,Shepherds Theological Seminary,Cary,NC,2,1,1,39580,1,37183,-78.742623,35.744334
+461528,Manna University,Fayetteville,NC,2,1,1,22180,1,37051,-78.961305,35.058616
+475556,Paul Mitchell the School-Raleigh,Raleigh,NC,9,2,1,39580,1,37183,-78.740471,35.882566
+478616,Empire Beauty School-West Greensboro,Greensboro,NC,9,2,1,24660,1,37081,-79.904320,36.051588
+480037,MyComputerCareer at Raleigh,Raleigh,NC,6,1,1,39580,1,37183,-78.727186,35.767841
+481720,South University-High Point,High Point,NC,3,1,1,24660,1,37081,-79.963547,36.040441
+483425,Alexander Paul Institute of Hair Design,Greenville,NC,9,2,1,24780,1,37147,-77.371696,35.604962
+484020,Beyond Measure Barbering Institute,Mebane,NC,9,2,1,15500,1,37001,-79.276539,36.098405
+489344,Chamberlain University-North Carolina,Charlotte,NC,3,1,1,16740,1,37119,-80.931971,35.137660
+489937,Carolina University,Winston-Salem,NC,2,1,1,49180,1,37067,-80.250153,36.087962
+490948,Bull City Durham Beauty and Barber College,Durham,NC,9,2,1,20500,1,37063,-78.889993,35.989115
+492421,No Grease Barber School,Charlotte,NC,9,2,1,16740,1,37119,-80.757062,35.211440
+494001,Elevate Salon Institute,Durham,NC,9,2,3,20500,1,37063,-78.898377,35.993485
+494764,Aviation Institute of Maintenance-Charlotte,Charlotte,NC,6,2,1,16740,1,37119,-80.736311,35.161941
+498119,Galen Health Institutes-Asheville,Asheville,NC,3,1,1,11700,1,37021,-82.557273,35.485235
+498881,One Stop Academy,Fayetteville,NC,9,2,1,22180,1,37051,-78.966393,34.995850

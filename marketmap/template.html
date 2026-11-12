@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<style>
+:root{--ink:#17212b;--soft:#56616d;--line:#dde3e8;--tint:#f3f6f8;--accent:#0f766e;--accent-ink:#ffffff}
+*{box-sizing:border-box}
+html,body{margin:0;background:#ffffff;color:var(--ink);font:14px/1.5 Arial,Helvetica,sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line)}
+header h1{margin:0 0 2px;font-size:21px}
+header p{margin:0;color:var(--soft)}
+.wrap{display:flex;height:calc(100vh - 72px);min-height:460px}
+#map{flex:1;min-width:0;background:var(--tint)}
+#nomap{display:none;padding:16px;color:var(--soft)}
+aside{width:390px;max-width:100%;overflow-y:auto;border-left:1px solid var(--line);padding:12px 16px}
+aside h2{font-size:16px;margin:10px 0 4px}
+aside h3{font-size:14px;margin:14px 0 6px}
+aside p{margin:0 0 8px;color:var(--soft)}
+.rank{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:0 0 5px;cursor:pointer;color:var(--ink);font:inherit}
+.rank:hover{border-color:var(--accent)}
+.rank b{min-width:22px;color:var(--accent)}
+.line{align-items:center;padding:4px 8px;margin:0 0 3px;gap:8px}
+.line .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line .ct{font-variant-numeric:tabular-nums}
+.line .nr{font-size:11px;color:var(--soft);min-width:46px;text-align:right}
+aside h2.list{font-size:14px;margin:12px 0 4px}
+.small{font-size:12px;color:var(--soft)}
+.acct{padding:6px 0;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;border:2px solid #ffffff;box-shadow:0 0 0 1px rgba(0,0,0,.25);vertical-align:-1px;margin-right:4px}
+.find{width:100%;padding:8px 10px;border:1px solid var(--soft);border-radius:6px;font:inherit}
+.hit{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 2px;cursor:pointer;font:inherit;color:var(--ink)}
+.hit:hover{background:var(--tint)}
+.radius{margin:0 0 8px;display:flex;gap:6px;align-items:center;font-size:12px}
+.radius button{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:10px;background:#ffffff;cursor:pointer}
+.radius button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.count{background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:5px 0}
+.back{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font:inherit;margin-bottom:4px}
+.more{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px;color:var(--accent)}
+.legend{background:#ffffff;padding:8px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:12px;line-height:1.7}
+.legend label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.notes{padding:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 32px}
+.notes h3{font-size:15px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px}
+.notes li{margin:0 0 5px}
+footer{padding:8px 16px 18px;font-size:12px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+footer button{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:#ffffff;cursor:pointer;color:var(--accent)}
+a{color:var(--accent)}
+@media (max-width:760px){.wrap{flex-direction:column;height:auto}#map{height:60vh;flex:none}aside{width:100%;border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header><h1>__TITLE__</h1><p id="sub"></p></header>
+<div class="wrap"><div id="map"></div><div id="nomap">The map could not load. It needs the Leaflet library and map tiles from the internet. The lists below still work.</div><aside id="panel"></aside></div>
+<section class="notes" id="notes"></section>
+<footer id="foot"></footer>
+<script>
+const D = /*__DATA__*/null;
+const COLORS = ["#0f766e","#c2410c","#4338ca","#a21caf","#4d7c0f","#475569"];
+const segColor = s => COLORS[Math.max(0, D.segments.indexOf(s)) % COLORS.length];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => Number(n).toLocaleString("en-US");
+const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+// haversine distance in km; the cosine of a latitude is written as 1 - 2 sin^2(x/2)
+const rad = x => x * Math.PI / 180;
+const half = x => 1 - 2 * Math.sin(x / 2) ** 2;
+const km = (a, b, c, d) => { const h = Math.sin(rad(c - a) / 2) ** 2 + half(rad(a)) * half(rad(c)) * Math.sin(rad(d - b) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(Math.min(1, h))); };
+const active = new Set(D.segments);
+const shown = {};
+let RADIUS = D.reach_km, last = null, ring = null;
+
+document.getElementById("sub").textContent = `${D.description} Public counts by metro area`
+  + (D.accounts.length ? `, with ${plural(D.accounts.length, "account", "accounts")} from your list.` : ".")
+  + " Click a metro area or a pin.";
+
+// one pin per point: accounts placed at the same town share it
+const byPoint = {};
+D.accounts.forEach(a => { const k = a.lat.toFixed(3) + "," + a.lon.toFixed(3);
+  (byPoint[k] = byPoint[k] || {city: a.city, region: a.region, lat: a.lat, lon: a.lon, list: []}).list.push(a); });
+
+// on a wide screen the map and the list fill the window below the header, so the map's credit line stays in view
+const wrap = document.querySelector(".wrap");
+const fit = () => { wrap.style.height = innerWidth > 760 ? Math.max(460, innerHeight - document.querySelector("header").offsetHeight) + "px" : "";
+  if (map) map.invalidateSize(); };
+const hasMap = typeof window.L !== "undefined" && typeof L.heatLayer === "function";
+let map = null, pins = null;
+const heats = {};
+fit(); window.onresize = fit;
+if (hasMap) {
+  map = L.map("map", {preferCanvas: true, zoomControl: false}).setView([D.view.lat, D.view.lon], D.view.zoom);
+  L.control.zoom({position: "bottomright"}).addTo(map);
+  L.tileLayer(D.tiles.url, {maxZoom: D.tiles.max_zoom, attribution: D.tiles.attribution}).addTo(map);
+  // one glow per country, each scaled to its own counts: the two agencies do not count the same way
+  D.heat_layers.forEach(h => {
+    heats[h.country] = L.heatLayer(D.heat.filter(x => x.country === h.country).map(x => [x.lat, x.lon, x.n]),
+      {radius: 26, blur: 20, maxZoom: 9, max: h.max, minOpacity: 0.3,
+       gradient: {0.2: "#a7d8c9", 0.45: "#2ea39a", 0.7: "#f2a541", 0.9: "#c8372d"}}).addTo(map);
+  });
+  pins = L.layerGroup().addTo(map);
+  const legend = L.control({position: "bottomleft"});
+  legend.onAdd = () => {
+    const div = L.DomUtil.create("div", "legend");
+    div.innerHTML = D.segments.map(s => `<label><input type="checkbox" data-s="${esc(s)}" checked><span class="dot" style="background:${segColor(s)}"></span>${esc(s)}</label>`).join("")
+      + D.heat_layers.map(h => `<label><input type="checkbox" data-heat="${esc(h.country)}" checked><span class="dot" style="background:linear-gradient(90deg,#2ea39a,#f2a541,#c8372d)"></span>${esc(h.name)} count (glow, own scale)</label>`).join("");
+    div.onmousedown = div.ondblclick = div.onclick = x => x.stopPropagation();
+    div.onchange = x => {
+      const h = x.target.dataset.heat;
+      if (h) { x.target.checked ? heats[h].addTo(map) : map.removeLayer(heats[h]); return; }
+      const s = x.target.dataset.s;
+      x.target.checked ? active.add(s) : active.delete(s); drawPins();
+    };
+    return div;
+  };
+  legend.addTo(map);
+} else {
+  document.getElementById("map").style.display = "none";
+  document.getElementById("nomap").style.display = "block";
+}
+
+const visible = a => active.has(a.segment);
+function drawPins() {
+  if (!pins) return;
+  pins.clearLayers();
+  Object.values(byPoint).forEach(c => {
+    const vs = c.list.filter(visible); if (!vs.length) return;
+    const m = L.circleMarker([c.lat, c.lon], {radius: 5 + Math.min(vs.length, 5), color: "#ffffff", weight: 2,
+      fillColor: segColor(vs[0].segment), fillOpacity: .95});
+    m.bindTooltip(`${esc(c.city)}, ${esc(c.region)}: ${plural(vs.length, "account", "accounts")}`);
+    m.on("click", () => showPlace(c.lat, c.lon, `${c.city}, ${c.region}`));
+    pins.addLayer(m);
+  });
+}
+
+const panel = document.getElementById("panel");
+const acctRow = (a, dist) => `<div class="acct"><span class="dot" style="background:${segColor(a.segment)}"></span><b>${esc(a.company)}</b> <span class="small">${esc(a.id)}</span>`
+  + `<div class="small">${esc(a.segment)}; ${esc(a.city)}, ${esc(a.region)}${dist != null ? `, ${Math.round(dist)} km` : ""}${a.domain ? `; ${esc(a.domain)}` : ""}</div>`
+  + `<div class="small">Placed by: ${esc(a.placed_by)}</div>${a.note ? `<div class="small">${esc(a.note)}</div>` : ""}</div>`;
+
+function fly(lat, lon, zoom) { if (map) map.flyTo([lat, lon], zoom); }
+
+const FIRST = 7;  // rows shown per list before "show more"
+function rankRows(g, gi) {
+  const n = shown[gi] || FIRST;
+  return g.areas.slice(0, n).map((a, i) => `<button class="rank line" data-g="${gi}" data-i="${i}" title="${esc(a.name)}: ${plural(a.count, g.unit[0], g.unit[1])}; ${plural(a.accounts_near, "of your accounts", "of your accounts")} within ${D.reach_km} km">`
+    + `<b>${i + 1}</b><span class="nm">${esc(a.name)}</span><span class="ct">${fmt(a.count)}</span>${D.accounts.length ? `<span class="nr">${fmt(a.accounts_near)} near</span>` : ""}</button>`).join("")
+    + (g.areas.length > n ? `<button class="more" data-more="${gi}">Show ${Math.min(15, g.areas.length - n)} more of ${fmt(g.areas.length)}</button>` : "");
+}
+
+function home() {
+  if (ring && map) { map.removeLayer(ring); ring = null; }
+  panel.innerHTML = (D.accounts.length ? `<input id="q" class="find" type="search" placeholder="Find an account, company or town" autocomplete="off"><div id="qres"></div>` : "")
+    + `<p class="small">${D.groups.length > 1 ? "Each list is ranked by its own source only. " : ""}`
+      + `${D.groups.some(g => g.country === "CA") && D.groups.some(g => g.country === "US") ? "The United States and Canada are ranked apart because their agencies do not count the same way. " : ""}`
+      + `${D.accounts.length ? `Near: your accounts within ${D.reach_km} km of the metro point.` : ""}</p>`
+    + D.groups.map((g, gi) => `<h2 class="list">${esc(g.name)}</h2>`
+      + `<div data-list="${gi}">${rankRows(g, gi)}</div>`).join("")
+    + (D.accounts.length ? `<h3>Clusters in your list</h3>`
+      + (D.clusters.length ? `<p>A cluster is an account with at least two more of your accounts within ${D.cluster_km} km.</p>`
+        + D.clusters.map((k, i) => `<button class="rank" data-k="${i}"><b>${i + 1}</b><span>${esc(k.name)}<br><span class="small">${k.accounts} accounts within ${D.cluster_km} km</span></span></button>`).join("")
+        : `<p>No three of your accounts sit within ${D.cluster_km} km of each other.</p>`) : "");
+  const q = document.getElementById("q"); if (q) q.oninput = renderHits;
+  wire();
+}
+
+function wire() {
+  panel.querySelectorAll(".rank").forEach(b => b.onclick = () => {
+    const a = b.dataset.k != null ? D.clusters[+b.dataset.k] : D.groups[+b.dataset.g].areas[+b.dataset.i];
+    fly(a.lat, a.lon, 9); showPlace(a.lat, a.lon, a.name);
+  });
+  panel.querySelectorAll(".more").forEach(b => b.onclick = () => {
+    const gi = +b.dataset.more; shown[gi] = (shown[gi] || FIRST) + 15;
+    panel.querySelector(`[data-list="${gi}"]`).innerHTML = rankRows(D.groups[gi], gi); wire();
+  });
+}
+
+function renderHits() {
+  const q = document.getElementById("q").value.trim().toLowerCase(), box = document.getElementById("qres");
+  if (q.length < 2) { box.innerHTML = ""; return; }
+  const hits = D.accounts.filter(a => [a.id, a.company, a.city, a.segment, a.domain].some(v => String(v || "").toLowerCase().includes(q))).slice(0, 30);
+  box.innerHTML = hits.length ? hits.map((a, i) => `<button class="hit" data-h="${i}"><b>${esc(a.company)}</b> <span class="small">${esc(a.city)}, ${esc(a.region)}</span></button>`).join("")
+    : `<div class="small">Nothing in your list matches "${esc(q)}".</div>`;
+  box.querySelectorAll(".hit").forEach(b => b.onclick = () => { const a = hits[+b.dataset.h]; fly(a.lat, a.lon, 10); showPlace(a.lat, a.lon, `${a.city}, ${a.region}`); });
+}
+
+function showPlace(lat, lon, title) {
+  last = [lat, lon, title];
+  if (map) { if (ring) map.removeLayer(ring); ring = L.circle([lat, lon], {radius: RADIUS * 1000, color: "#17212b", weight: 1, dashArray: "4 4", fill: false}).addTo(map); }
+  const near = D.accounts.filter(visible).map(a => ({a, d: km(lat, lon, a.lat, a.lon)})).filter(x => x.d <= RADIUS).sort((x, y) => x.d - y.d || x.a.id.localeCompare(y.a.id));
+  const counts = [];
+  D.groups.forEach(g => g.areas.forEach(a => { const d = km(lat, lon, a.lat, a.lon); if (d <= RADIUS) counts.push({g, a, d}); }));
+  counts.sort((x, y) => x.d - y.d);  // nearest first: counts from two countries are not ranked against each other
+  const radii = [...new Set([D.cluster_km, D.reach_km, 100])].sort((a, b) => a - b);
+  panel.innerHTML = `<button class="back">&larr; All metro areas</button><h2>${esc(title)}</h2>`
+    + `<div class="radius">Within: ${radii.map(r => `<button data-r="${r}" class="${r === RADIUS ? "on" : ""}">${r} km</button>`).join("")}</div>`
+    + `<h3>Public counts within ${RADIUS} km</h3>`
+    + (counts.length ? counts.slice(0, 5).map(x => `<div class="count"><b>${esc(x.a.name)}</b>: ${plural(x.a.count, x.g.unit[0], x.g.unit[1])}<div class="small">${esc(x.g.name)}; metro point ${Math.round(x.d)} km away</div></div>`).join("")
+      : `<p>No metro area point within ${RADIUS} km.</p>`)
+    + (D.accounts.length ? `<h3>Your accounts within ${RADIUS} km: ${near.length}</h3>` + near.map(x => acctRow(x.a, x.d)).join("") : "");
+  panel.querySelector(".back").onclick = () => { RADIUS = D.reach_km; home(); };
+  panel.querySelectorAll(".radius button").forEach(b => b.onclick = () => { RADIUS = +b.dataset.r; showPlace(...last); });
+  panel.scrollTop = 0;
+}
+
+function saveCsv(name, head, body) {
+  const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  const csv = String.fromCharCode(0xFEFF) + [head].concat(body).map(r => r.map(q).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+function notes() {
+  const li = xs => xs.map(x => `<li>${x}</li>`).join("");
+  const off = D.unplaced.concat(D.notes);
+  document.getElementById("notes").innerHTML =
+    `<div><h3>How to read the map</h3><ul>${li([
+      "The glow is the public count. Each count is drawn at one point: a US metro area or county at its Census internal point, a Canadian metro area (CMA) at the point of its first-named town in the Canadian Geographical Names Database, an institution at its own coordinates.",
+      "These counts do not say where inside a metro area the businesses are, or who they are.",
+      "The United States and Canada have separate ranked lists and separate glows, each scaled to its own counts, because the two agencies do not count the same way. Do not compare a US number with a Canadian one.",
+      "The pins are your list. An account with no coordinates sits at its town's point, so accounts in one town share a pin.",
+      "Distances are straight lines, not drive times."])}</ul></div>`
+    + `<div><h3>Not counted in a metro area, or not on the map (${off.length})</h3><ul>${off.length ? li(off.map(esc)) : "<li>Every row and every account has a place.</li>"}</ul></div>`
+    + `<div><h3>Sources</h3><ul>${li(D.sources.map(s => `${esc(s.publisher)}, <a href="${esc(s.page)}" target="_blank" rel="noopener">${esc(s.dataset)}</a>`
+      + `${s.as_of ? `, as of ${esc(s.as_of)}` : ""}, read ${esc(s.read)}. ${s.counted ? `Counted: ${esc(s.counted)}. ` : ""}`
+      + `Licence: <a href="${esc(s.licence_url)}" target="_blank" rel="noopener">${esc(s.licence)}</a>.`).concat(D.notices.map(esc)))}</ul></div>`;
+  const foot = document.getElementById("foot");
+  foot.innerHTML = `<span>Built ${esc(D.built)}. ${plural(D.accounts.length, "account", "accounts")} placed.</span>`
+    + `<button id="dl-rank">Download the ranked list (CSV)</button>`
+    + (D.accounts.length ? `<button id="dl-acct">Download your placed accounts (CSV)</button>` : "");
+  document.getElementById("dl-rank").onclick = () => saveCsv("ranked-metro-areas.csv",
+    ["group", "rank", "metro area", "country", "public count", "unit", "your accounts within " + D.reach_km + " km", "lat", "lon"],
+    D.groups.flatMap(g => g.areas.map((a, i) => [g.name, i + 1, a.name, a.country, a.count, g.unit[1], a.accounts_near, a.lat, a.lon])));
+  const da = document.getElementById("dl-acct");
+  if (da) da.onclick = () => saveCsv("placed-accounts.csv",
+    ["id", "company", "domain", "segment", "city", "region", "lat", "lon", "placed by", "note"],
+    D.accounts.map(a => [a.id, a.company, a.domain, a.segment, a.city, a.region, a.lat, a.lon, a.placed_by, a.note]));
+}
+
+drawPins(); home(); notes();
+</script>
+</body>
+</html>

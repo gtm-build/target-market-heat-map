@@ -1,0 +1,58 @@
+{
+ "name": "software-it",
+ "title": "Software and IT services",
+ "description": "Software publishers and computer systems design firms.",
+ "view": {"lat": 43.5, "lon": -96, "zoom": 4},
+ "sources": [
+  {
+   "id": "cbp-metro",
+   "country": "US",
+   "publisher": "US Census Bureau",
+   "dataset": "County Business Patterns 2023, metro and micro area file",
+   "page": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+   "download": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23msa.zip",
+   "file": "cbp23msa.txt",
+   "extract": "../data/software-it/cbp23msa_extract_2026-11-11.txt",
+   "extract_note": "Rows for NAICS 5112 and 5415 in the 150 metro areas with the most establishments in those two codes.",
+   "read": "2026-11-11",
+   "as_of": "2023",
+   "licence": "Open data (Census Bureau open data page)",
+   "licence_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "notice": "Source: U.S. Census Bureau, County Business Patterns 2023.",
+   "counted": "Establishments with paid employees in NAICS 5112 (software publishers; the 2023 file uses the 2017 codes) and 5415 (computer systems design and related services)",
+   "rank_group": "United States: establishments with paid employees (Census County Business Patterns, 2023)",
+   "unit": ["establishment", "establishments"],
+   "delimiter": ",",
+   "filters": [{"column": "naics", "in": ["5112//", "5415//"]}],
+   "count": "est",
+   "area": {"kind": "us_metro", "code": "msa", "layer": "us-metros"}
+  },
+  {
+   "id": "statcan-cma",
+   "country": "CA",
+   "publisher": "Statistics Canada",
+   "dataset": "Canadian Business Counts, with employees, census metropolitan areas and census subdivisions, June 2026 (table 33-10-1176-01)",
+   "page": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310117601",
+   "download": "https://www150.statcan.gc.ca/n1/tbl/csv/33101176-eng.zip",
+   "file": "33101176.csv",
+   "extract": "../data/software-it/33101176_extract_2026-11-11.csv",
+   "extract_note": "Census metropolitan area rows, 'Total, with employees', NAICS 5132 and 5415.",
+   "read": "2026-11-11",
+   "as_of": "June 2026 (reference period 2026-01)",
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+   "notice": "Adapted from Statistics Canada, Canadian Business Counts, with employees, census metropolitan areas and census subdivisions, June 2026 (table 33-10-1176-01), reference period 2026-01. This does not constitute an endorsement by Statistics Canada of this product.",
+   "counted": "Business locations with employees in NAICS 5132 (software publishers) and 5415 (computer systems design and related services)",
+   "rank_group": "Canada: business locations with employees (Statistics Canada, June 2026)",
+   "unit": ["location", "locations"],
+   "delimiter": ",",
+   "filters": [
+    {"column": "DGUID", "regex": "2021S0503[0-9]{3}$"},
+    {"column": "Employment size", "in": ["Total, with employees"]},
+    {"column": "North American Industry Classification System (NAICS)", "regex": ".*\\[(5132|5415)\\]$"}
+   ],
+   "count": "VALUE",
+   "area": {"kind": "ca_cma", "code": "DGUID", "name": "GEO", "layer": "ca-names"}
+  }
+ ]
+}

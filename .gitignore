@@ -1,0 +1,16 @@
+# your own lists and settings stay on your machine
+.env
+.env.*
+my-*.csv
+
+# full public downloads (fetch_public_data.py) and what a build writes
+data/full/
+out/
+
+# logs, databases, caches
+*.log
+*.db
+*.sqlite
+__pycache__/
+*.pyc
+.pytest_cache/

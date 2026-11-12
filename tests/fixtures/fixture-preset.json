@@ -1,0 +1,66 @@
+{
+ "name": "fixture-widgets",
+ "title": "Fixture widgets",
+ "description": "A hand-made preset for the tests. Every row is invented.",
+ "account_layers": [],
+ "geography": [
+  {
+   "id": "fx-metros",
+   "kind": "us_gazetteer",
+   "publisher": "Test fixture",
+   "dataset": "Invented metro points",
+   "page": "https://example.com/metros",
+   "download": "https://example.com/metros.zip",
+   "file": "metros.txt",
+   "extract": "fixture-data/metros.txt",
+   "read": "2026-11-11",
+   "licence": "Invented for the tests",
+   "licence_url": "https://example.com/licence",
+   "delimiter": "|"
+  }
+ ],
+ "sources": [
+  {
+   "id": "fx-counts",
+   "country": "US",
+   "publisher": "Test fixture",
+   "dataset": "Invented widget counts",
+   "page": "https://example.com/counts",
+   "download": "https://example.com/counts.csv",
+   "file": "counts.csv",
+   "extract": "fixture-data/counts.csv",
+   "read": "2026-11-11",
+   "as_of": "2026",
+   "licence": "Invented for the tests",
+   "licence_url": "https://example.com/licence",
+   "counted": "Invented widget makers",
+   "rank_group": "Widgets",
+   "unit": ["widget", "widgets"],
+   "delimiter": ",",
+   "filters": [{"column": "kind", "in": ["widget"]}],
+   "count": "n",
+   "area": {"kind": "us_metro", "code": "metro", "layer": "fx-metros"}
+  },
+  {
+   "id": "fx-records",
+   "country": "US",
+   "publisher": "Test fixture",
+   "dataset": "Invented widget records",
+   "page": "https://example.com/records",
+   "download": "https://example.com/records.csv",
+   "file": "records.csv",
+   "extract": "fixture-data/records.csv",
+   "read": "2026-11-11",
+   "as_of": "2026",
+   "licence": "Invented for the tests",
+   "licence_url": "https://example.com/licence",
+   "counted": "Invented open widget shops",
+   "rank_group": "Widgets",
+   "unit": ["widget", "widgets"],
+   "delimiter": ",",
+   "filters": [{"column": "status", "in": ["open"]}],
+   "point": {"lat": "lat", "lon": "lon"},
+   "area": {"kind": "us_metro", "code": "metro", "layer": "fx-metros", "outside": "-"}
+  }
+ ]
+}

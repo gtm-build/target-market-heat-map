@@ -1,0 +1,61 @@
+{
+ "name": "colleges",
+ "title": "Colleges and universities",
+ "description": "Degree-granting colleges and universities in the US, and community college, CEGEP and university locations in Canada.",
+ "view": {"lat": 43.5, "lon": -96, "zoom": 4},
+ "sources": [
+  {
+   "id": "ipeds-hd",
+   "country": "US",
+   "publisher": "National Center for Education Statistics",
+   "dataset": "IPEDS Institutional Characteristics, directory information (HD2024)",
+   "page": "https://nces.ed.gov/ipeds/help/complete-data-files",
+   "download": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
+   "file": "HD2024.csv",
+   "extract": "../data/colleges/hd2024_extract_2026-11-11.csv",
+   "extract_note": "North Carolina rows, every status, 12 of the file's columns (no addresses and no people).",
+   "read": "2026-11-11",
+   "as_of": "HD2024, file dated 2025-09-21",
+   "licence": "Public domain (NCES public access statement)",
+   "licence_url": "https://nces.ed.gov/about/public-access-research",
+   "notice": "Source: U.S. Department of Education, National Center for Education Statistics, Integrated Postsecondary Education Data System (IPEDS), HD2024.",
+   "counted": "Active (CYACTIVE 1), degree-granting (DEGGRANT 1) institutions, at the coordinates the file gives",
+   "rank_group": "United States: active degree-granting institutions (NCES IPEDS, HD2024)",
+   "unit": ["institution", "institutions"],
+   "delimiter": ",",
+   "filters": [
+    {"column": "CYACTIVE", "in": ["1"]},
+    {"column": "DEGGRANT", "in": ["1"]}
+   ],
+   "point": {"lat": "LATITUDE", "lon": "LONGITUD"},
+   "area": {"kind": "us_metro", "code": "CBSA", "layer": "us-metros", "outside": "-"}
+  },
+  {
+   "id": "statcan-cma",
+   "country": "CA",
+   "publisher": "Statistics Canada",
+   "dataset": "Canadian Business Counts, with employees, census metropolitan areas and census subdivisions, June 2026 (table 33-10-1176-01)",
+   "page": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310117601",
+   "download": "https://www150.statcan.gc.ca/n1/tbl/csv/33101176-eng.zip",
+   "file": "33101176.csv",
+   "extract": "../data/colleges/33101176_extract_2026-11-11.csv",
+   "extract_note": "Census metropolitan area rows, 'Total, with employees', NAICS 6112 and 6113.",
+   "read": "2026-11-11",
+   "as_of": "June 2026 (reference period 2026-01)",
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+   "notice": "Adapted from Statistics Canada, Canadian Business Counts, with employees, census metropolitan areas and census subdivisions, June 2026 (table 33-10-1176-01), reference period 2026-01. This does not constitute an endorsement by Statistics Canada of this product.",
+   "counted": "Business locations with employees in NAICS 6112 (community colleges and CEGEPs) and 6113 (universities)",
+   "rank_group": "Canada: college, CEGEP and university locations with employees (Statistics Canada, June 2026)",
+   "unit": ["location", "locations"],
+   "delimiter": ",",
+   "filters": [
+    {"column": "DGUID", "regex": "2021S0503[0-9]{3}$"},
+    {"column": "Employment size", "in": ["Total, with employees"]},
+    {"column": "North American Industry Classification System (NAICS)", "regex": ".*\\[(6112|6113)\\]$"}
+   ],
+   "count": "VALUE",
+   "area": {"kind": "ca_cma", "code": "DGUID", "name": "GEO", "layer": "ca-names"}
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "note": "Place files shared by every preset. Paths are relative to this folder.",
+ "accounts": ["us-places", "ca-names"],
+ "layers": [
+  {
+   "id": "us-metros",
+   "kind": "us_gazetteer",
+   "publisher": "US Census Bureau",
+   "dataset": "2026 Gazetteer Files, core based statistical areas",
+   "page": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+   "download": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cbsa_national.zip",
+   "file": "2026_Gaz_cbsa_national.txt",
+   "extract": "../data/geography/2026_Gaz_cbsa_national_extract_2026-11-11.txt",
+   "extract_note": "All 393 metropolitan areas, plus the micro areas that the preset extracts name.",
+   "read": "2026-11-11",
+   "licence": "Open data (Census Bureau open data page)",
+   "licence_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "delimiter": "|"
+  },
+  {
+   "id": "us-counties",
+   "kind": "us_gazetteer",
+   "publisher": "US Census Bureau",
+   "dataset": "2026 Gazetteer Files, counties",
+   "page": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+   "download": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_counties_national.zip",
+   "file": "2026_Gaz_counties_national.txt",
+   "extract": "../data/geography/2026_Gaz_counties_national_extract_2026-11-11.txt",
+   "extract_note": "The counties named in the hospitals extract.",
+   "read": "2026-11-11",
+   "licence": "Open data (Census Bureau open data page)",
+   "licence_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "delimiter": "|"
+  },
+  {
+   "id": "us-places",
+   "kind": "us_places",
+   "publisher": "US Census Bureau",
+   "dataset": "2026 Gazetteer Files, places",
+   "page": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+   "download": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_place_national.zip",
+   "file": "2026_Gaz_place_national.txt",
+   "extract": "../data/geography/2026_Gaz_place_national_extract_2026-11-11.txt",
+   "extract_note": "The US towns of the invented example accounts.",
+   "read": "2026-11-11",
+   "licence": "Open data (Census Bureau open data page)",
+   "licence_url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+   "delimiter": "|"
+  },
+  {
+   "id": "ca-names",
+   "kind": "cgndb",
+   "publisher": "Natural Resources Canada",
+   "dataset": "Canadian Geographical Names Database (CGNDB), all of Canada, CSV",
+   "page": "https://open.canada.ca/data/en/dataset/e27c6eba-3c5d-4051-9db2-082dc6411c2c",
+   "download": "https://ftp.cartes.canada.ca/pub/nrcan_rncan/vector/geobase_cgn_toponyme/prov_csv_eng/cgn_canada_csv_eng.zip",
+   "file": "cgn_canada_csv_eng.csv",
+   "extract": "../data/geography/cgn_canada_csv_eng_extract_2026-11-11.csv",
+   "extract_note": "Town and city records for the first-named town of every census metropolitan area in the Statistics Canada extracts, and for the Canadian towns of the example accounts.",
+   "read": "2026-11-11",
+   "licence": "Open Government Licence - Canada",
+   "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+   "notice": "Contains information licensed under the Open Government Licence - Canada.",
+   "delimiter": ","
+  }
+ ]
+}

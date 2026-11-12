@@ -1,0 +1,6 @@
+GEOID|NAME|INTPTLAT|INTPTLONG
+10001|Alpha, XX Metro Area|40.0|-100.0
+10002|Bravo, XX Metro Area|41.0|-101.0
+10003|Charlie, XX Metro Area|42.0|-102.0
+10004|Delta, XX Metro Area|43.0|-103.0
+10005|Echo, XX Metro Area|44.0|-104.0

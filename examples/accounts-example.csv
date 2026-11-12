@@ -1,0 +1,27 @@
+id,company,domain,segment,city,region,lat,lon,note
+acct-001,Example Account A,account-a.example,customer,Austin,TX,,,Invented sample account
+acct-002,Example Account B,account-b.example,prospect,Austin,TX,,,Invented sample account
+acct-003,Example Account C,account-c.example,prospect,Austin,TX,,,Invented sample account
+acct-004,Example Account D,account-d.example,customer,Raleigh,NC,,,Invented sample account
+acct-005,Example Account E,account-e.example,prospect,Raleigh,NC,,,Invented sample account
+acct-006,Example Account F,account-f.example,prospect,Durham,NC,,,Invented sample account
+acct-007,Example Account G,account-g.example,customer,Durham,NC,,,Invented sample account
+acct-008,Example Account H,account-h.example,prospect,Cary,NC,,,Invented sample account
+acct-009,Example Account I,account-i.example,customer,Seattle,WA,,,Invented sample account
+acct-010,Example Account J,account-j.example,prospect,Seattle,WA,,,Invented sample account
+acct-011,Example Account K,account-k.example,prospect,Bellevue,WA,,,Invented sample account
+acct-012,Example Account L,account-l.example,customer,Redmond,WA,,,Invented sample account
+acct-013,Example Account M,account-m.example,prospect,San Jose,CA,,,Invented sample account
+acct-014,Example Account N,account-n.example,prospect,Sunnyvale,CA,,,Invented sample account
+acct-015,Example Account O,account-o.example,customer,Boulder,CO,,,Invented sample account
+acct-016,Example Account P,account-p.example,prospect,Denver,CO,,,Invented sample account
+acct-017,Example Account Q,account-q.example,prospect,Atlanta,GA,,,Invented sample account
+acct-018,Example Account R,account-r.example,customer,Columbus,OH,,,Invented sample account
+acct-019,Example Account S,account-s.example,prospect,Pittsburgh,PA,,,Invented sample account
+acct-020,Example Account T,account-t.example,customer,Toronto,ON,,,Invented sample account
+acct-021,Example Account U,account-u.example,prospect,Toronto,ON,,,Invented sample account
+acct-022,Example Account V,account-v.example,prospect,Waterloo,ON,,,Invented sample account
+acct-023,Example Account W,account-w.example,customer,Kitchener,ON,,,Invented sample account
+acct-024,Example Account X,account-x.example,prospect,Montréal,QC,,,Invented sample account
+acct-025,Example Account Y,account-y.example,prospect,Vancouver,BC,,,Invented sample account
+acct-026,Example Account Z,account-z.example,customer,Calgary,AB,,,Invented sample account
