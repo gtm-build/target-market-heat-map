@@ -158,6 +158,6 @@ Built with Claude Code.
 
 ## Licence
 
-The code is MIT licensed. See `LICENSE`. The files in `data/` and the data inside the example page are not covered by the MIT licence. Each publisher's own terms apply, as listed in the table above. Statistics Canada asks for this notice: Adapted from Statistics Canada, Canadian Business Counts, with employees, census metropolitan areas and census subdivisions, June 2026 (table 33-10-1176-01), reference period 2026-01. This does not constitute an endorsement by Statistics Canada of this product. The Canadian Geographical Names Database: Contains information licensed under the Open Government Licence - Canada.
+The code is MIT licensed. See [LICENSE](LICENSE). The files in `data/` and the data inside the example page are not covered by the MIT licence. Each publisher's own terms apply, as listed in the table above. Statistics Canada asks for this notice: Adapted from Statistics Canada, Canadian Business Counts, with employees, census metropolitan areas and census subdivisions, June 2026 (table 33-10-1176-01), reference period 2026-01. This does not constitute an endorsement by Statistics Canada of this product. The Canadian Geographical Names Database: Contains information licensed under the Open Government Licence - Canada.
 
-Last updated: 2026-11-11
+Last updated: 2026-12-02
